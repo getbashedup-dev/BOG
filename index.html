@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -230,124 +231,123 @@ button:disabled {
 
 <main>
 
-    <section id="home" class="active">
-        <div class="hero">
-            <h1>WELCOME TO BOG.</h1>
-            <p>For BOG lovers who love to roll in the dirt and play with BOG. Welcome home.</p>
-
-            <div class="grid">
-                <div class="card">
-                    <h3>BOG Lovers</h3>
-                    <p>A place for true BOG enthusiasts.</p>
-                </div>
-                <div class="card">
-                    <h3>Dirt Rolling</h3>
-                    <p>Embrace the dirt. Celebrate the BOG.</p>
-                </div>
-                <div class="card">
-                    <h3>BOG Community</h3>
-                    <p>Find your people.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="community">
-        <h1>Community</h1>
-        <p>Welcome to the BOG community. See what's happening.</p>
-
-        <div class="card">
-            <h3>Community Notice</h3>
-            <p>Welcome, fellow BOG enthusiasts. This is where our community begins.</p>
-        </div>
-
-        <div class="card">
-            <h3>Discussion Board</h3>
-            <p>Community discussions and posts are coming soon!</p>
-        </div>
-
-        <!-- LOGIN -->
-        <div class="bog-auth">
-            <h2>BOG Members</h2>
-
-            <div id="bog-auth-form">
-                <input id="bog-email" type="email"
-                    placeholder="Email address" autocomplete="email">
-
-                <input id="bog-password" type="password"
-                    placeholder="Password" autocomplete="current-password">
-
-                <button onclick="bogSignUp()">Create Account</button>
-                <button onclick="bogLogin()">Log In</button>
-            </div>
-
-            <div id="bog-member" hidden>
-                <h3>Welcome to BOG!</h3>
-                <p id="bog-user"></p>
-                <button onclick="bogLogout()">Log Out</button>
-            </div>
-
-            <p id="bog-message">Welcome to the community.</p>
-        </div>
-
-        <!-- MEMBER GALLERY -->
-        <div id="bog-gallery" hidden>
-            <h2>BOG Member Gallery</h2>
-            <p>Share your BOG pictures with the community.</p>
-
-            <label for="bog-image">Choose an image:</label>
-            <input type="file" id="bog-image"
-                accept="image/jpeg,image/png,image/webp,image/gif">
-
-            <label for="bog-caption">Image caption:</label>
-            <input type="text" id="bog-caption"
-                maxlength="200" placeholder="Write a caption...">
-
-            <button class="gallery-button" id="bog-upload-button">
-                Upload Image
-            </button>
-
-            <p id="bog-gallery-message"></p>
-
-            <div id="bog-gallery-images"></div>
-        </div>
-    </section>
-
-    <section id="about">
-        <h1>About BOG</h1>
-        <div class="card">
-            <h2>What is BOG?</h2>
-            <p>BOG is a community for true BOG enthusiasts. Whether you love rolling in the dirt, playing with BOG, or simply appreciating everything BOG has to offer, you've found your people.</p>
-            <p>BOG is more than a hobby. It's a lifestyle.</p>
-        </div>
-    </section>
-
-    <section id="discover">
-        <h1>Discover</h1>
-        <p>Explore everything BOG has to offer.</p>
+<section id="home" class="active">
+    <div class="hero">
+        <h1>WELCOME TO BOG.</h1>
+        <p>For BOG lovers who love to roll in the dirt and play with BOG. Welcome home.</p>
 
         <div class="grid">
             <div class="card">
-                <h3>Featured</h3>
-                <p>Discover featured BOG content.</p>
+                <h3>BOG Lovers</h3>
+                <p>A place for true BOG enthusiasts.</p>
             </div>
             <div class="card">
-                <h3>Community Picks</h3>
-                <p>See what the community enjoys.</p>
+                <h3>Dirt Rolling</h3>
+                <p>Embrace the dirt. Celebrate the BOG.</p>
             </div>
             <div class="card">
-                <h3>Explore BOG</h3>
-                <p>There's always more BOG to discover.</p>
+                <h3>BOG Community</h3>
+                <p>Find your people.</p>
             </div>
         </div>
-    </section>
+    </div>
+</section>
+
+<section id="community">
+    <h1>Community</h1>
+    <p>Welcome to the BOG community. See what's happening.</p>
+
+    <div class="card">
+        <h3>Community Notice</h3>
+        <p>Welcome, fellow BOG enthusiasts. This is where our community begins.</p>
+    </div>
+
+    <div class="card">
+        <h3>Discussion Board</h3>
+        <p>Community discussions and posts are coming soon!</p>
+    </div>
+
+    <!-- MEMBER LOGIN -->
+    <div class="bog-auth">
+        <h2>BOG Members</h2>
+
+        <div id="bog-auth-form">
+            <input id="bog-email" type="email"
+                placeholder="Email address" autocomplete="email">
+
+            <input id="bog-password" type="password"
+                placeholder="Password" autocomplete="current-password">
+
+            <button onclick="bogSignUp()">Create Account</button>
+            <button onclick="bogLogin()">Log In</button>
+        </div>
+
+        <div id="bog-member" hidden>
+            <h3>Welcome to BOG!</h3>
+            <p id="bog-user"></p>
+            <button onclick="bogLogout()">Log Out</button>
+        </div>
+
+        <p id="bog-message">Welcome to the community.</p>
+    </div>
+
+    <!-- MEMBER GALLERY -->
+    <div id="bog-gallery" hidden>
+        <h2>BOG Member Gallery</h2>
+        <p>Share your BOG pictures with the community.</p>
+
+        <label for="bog-image">Choose an image:</label>
+        <input type="file" id="bog-image"
+            accept="image/jpeg,image/png,image/webp,image/gif">
+
+        <label for="bog-caption">Image caption:</label>
+        <input type="text" id="bog-caption"
+            maxlength="200" placeholder="Write a caption...">
+
+        <button class="gallery-button" id="bog-upload-button">
+            Upload Image
+        </button>
+
+        <p id="bog-gallery-message"></p>
+        <div id="bog-gallery-images"></div>
+    </div>
+</section>
+
+<section id="about">
+    <h1>About BOG</h1>
+    <div class="card">
+        <h2>What is BOG?</h2>
+        <p>BOG is a community for true BOG enthusiasts. Whether you love rolling in the dirt, playing with BOG, or simply appreciating everything BOG has to offer, you've found your people.</p>
+        <p>BOG is more than a hobby. It's a lifestyle.</p>
+    </div>
+</section>
+
+<section id="discover">
+    <h1>Discover</h1>
+    <p>Explore everything BOG has to offer.</p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Featured</h3>
+            <p>Discover featured BOG content.</p>
+        </div>
+        <div class="card">
+            <h3>Community Picks</h3>
+            <p>See what the community enjoys.</p>
+        </div>
+        <div class="card">
+            <h3>Explore BOG</h3>
+            <p>There's always more BOG to discover.</p>
+        </div>
+    </div>
+</section>
 
 </main>
 
 <footer>© 2026 BOG. All rights reserved.</footer>
 
 <script>
-// Navigation
+// NAVIGATION
 function showPage(page, button) {
     document.querySelectorAll('main section').forEach(section => {
         section.classList.remove('active');
@@ -362,11 +362,10 @@ function showPage(page, button) {
     button.classList.add('active');
 }
 
-// Supabase connection
+// SUPABASE CONNECTION
 const SUPABASE_URL = "https://cekfmhhbltaogvagleut.supabase.co";
 
-// Replace this placeholder with your existing publishable key.
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xX2P-JgupovVR0GuHn6H5A_dTOjlEfX";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2b3459Wi6HdIZDVEZx3MRw_JfpBaCf";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -379,7 +378,7 @@ const galleryMessage = document.getElementById("bog-gallery-message");
 const galleryImages = document.getElementById("bog-gallery-images");
 const uploadButton = document.getElementById("bog-upload-button");
 
-// Update login display
+// UPDATE LOGIN DISPLAY
 function bogUpdateUI(session) {
     const user = session?.user;
 
@@ -396,7 +395,7 @@ function bogUpdateUI(session) {
     }
 }
 
-// Create account
+// CREATE ACCOUNT
 async function bogSignUp() {
     const email = document.getElementById("bog-email").value.trim();
     const password = document.getElementById("bog-password").value;
@@ -423,7 +422,7 @@ async function bogSignUp() {
         : "Account created! Check your email to confirm your account.";
 }
 
-// Log in
+// LOG IN
 async function bogLogin() {
     const email = document.getElementById("bog-email").value.trim();
     const password = document.getElementById("bog-password").value;
@@ -445,7 +444,7 @@ async function bogLogin() {
     }
 }
 
-// Log out
+// LOG OUT
 async function bogLogout() {
     const { error } = await supabaseClient.auth.signOut();
 
@@ -454,7 +453,7 @@ async function bogLogout() {
     }
 }
 
-// Load gallery
+// LOAD GALLERY
 async function loadBogGallery() {
     const { data: { session }, error: sessionError } =
         await supabaseClient.auth.getSession();
@@ -494,9 +493,7 @@ async function loadBogGallery() {
                 .from("bog-images")
                 .createSignedUrl(item.storage_path, 3600);
 
-        if (imageError) {
-            continue;
-        }
+        if (imageError) continue;
 
         const card = document.createElement("div");
         card.className = "gallery-card";
@@ -513,7 +510,7 @@ async function loadBogGallery() {
     }
 }
 
-// Upload image
+// UPLOAD IMAGE
 uploadButton.addEventListener("click", async () => {
     const { data: { session } } =
         await supabaseClient.auth.getSession();
@@ -563,6 +560,7 @@ uploadButton.addEventListener("click", async () => {
 
     try {
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
         const storagePath =
             `${session.user.id}/${crypto.randomUUID()}-${safeName}`;
 
@@ -573,9 +571,7 @@ uploadButton.addEventListener("click", async () => {
                 upsert: false
             });
 
-        if (uploadError) {
-            throw uploadError;
-        }
+        if (uploadError) throw uploadError;
 
         const { error: databaseError } = await supabaseClient
             .from("gallery_images")
@@ -594,19 +590,21 @@ uploadButton.addEventListener("click", async () => {
         }
 
         galleryMessage.textContent = "Image uploaded successfully!";
+
         fileInput.value = "";
         captionInput.value = "";
 
         await loadBogGallery();
 
     } catch (error) {
-        galleryMessage.textContent = "Upload failed: " + error.message;
+        galleryMessage.textContent =
+            "Upload failed: " + error.message;
     } finally {
         uploadButton.disabled = false;
     }
 });
 
-// Listen for login/logout
+// AUTHENTICATION STATE CHANGES
 supabaseClient.auth.onAuthStateChange((event, session) => {
     bogUpdateUI(session);
 
@@ -618,7 +616,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     }
 });
 
-// Check existing login
+// CHECK EXISTING LOGIN
 supabaseClient.auth.getSession().then(({ data, error }) => {
     if (error) {
         message.textContent = error.message;
@@ -635,4 +633,3 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
 
 </body>
 </html>
-
