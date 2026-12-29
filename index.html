@@ -1,190 +1,137 @@
 
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BOG | For BOG Lovers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOG — Welcome Home</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 body {
-  background: #090d16;
-  color: #edf3ff;
-  font-family: Arial, sans-serif;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080d19;
+    color: #f3f6ff;
 }
-
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 25px 8%;
-  background: #0e1523;
-  border-bottom: 1px solid #1b2c45;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #101a30;
+    border-bottom: 1px solid #263957;
 }
-
-.logo {
-  font-size: 27px;
-  font-weight: bold;
-  color: #65aaff;
-  letter-spacing: 3px;
+.logo { font-size: 27px; font-weight: 900; color: #68aaff; }
+nav { display: flex; gap: 12px; flex-wrap: wrap; }
+nav button {
+    background: transparent;
+    border: 0;
+    color: #c5d5ee;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 8px;
 }
-
-nav a {
-  color: #c4d4e9;
-  text-decoration: none;
-  margin-left: 25px;
+nav button:hover, nav button.active {
+    background: #203b62;
+    color: white;
 }
-
-nav a:hover {
-  color: #65aaff;
-}
-
-.hero {
-  min-height: 430px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 40px 20px;
-  background: radial-gradient(circle, #152b4b, #090d16 70%);
-}
-
-.hero h1 {
-  font-size: clamp(45px, 8vw, 85px);
-  letter-spacing: 8px;
-  color: white;
-}
-
-.hero p {
-  color: #a9bedc;
-  margin-top: 20px;
-  font-size: 18px;
-  max-width: 600px;
-  line-height: 1.7;
-}
-
-.button {
-  margin-top: 30px;
-  padding: 14px 30px;
-  background: #347fdb;
-  color: white;
-  text-decoration: none;
-  border-radius: 7px;
-  font-weight: bold;
-}
-
-section {
-  padding: 65px 8%;
-}
-
-section h2 {
-  color: #70adff;
-  font-size: 30px;
-  margin-bottom: 20px;
-}
-
-.about {
-  max-width: 850px;
-  color: #b8c7dc;
-  line-height: 1.8;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 22px;
-}
-
+main { max-width: 1050px; margin: auto; padding: 75px 25px; }
+section { display: none; animation: fade .2s ease; }
+section.active { display: block; }
+@keyframes fade { from {opacity:0} to {opacity:1} }
+h1 { font-size: clamp(40px, 7vw, 65px); margin-bottom: 15px; }
+h2 { font-size: 32px; color: #80baff; }
+p { color: #b7c7df; line-height: 1.7; font-size: 17px; }
+.hero { text-align: center; padding: 65px 0; }
+.hero p { max-width: 620px; margin: 20px auto; }
 .card {
-  background: #111c2d;
-  border: 1px solid #243a59;
-  border-radius: 12px;
-  padding: 25px;
-  min-height: 160px;
+    background: #111d33;
+    border: 1px solid #263957;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 18px 0;
 }
-
-.card h3 {
-  color: #75b1ff;
-  margin-bottom: 15px;
-}
-
-.card p {
-  color: #b8c7dc;
-  line-height: 1.6;
-}
-
-footer {
-  padding: 30px;
-  text-align: center;
-  background: #0e1523;
-  color: #778ba8;
-  border-top: 1px solid #1b2c45;
-}
+.card h3 { color: #80baff; margin-top: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 18px; }
+footer { text-align: center; padding: 35px; color: #7186a6; border-top: 1px solid #263957; }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">BOG.</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#community">Community</a>
-  </nav>
+    <div class="logo">BOG.</div>
+    <nav>
+        <button class="active" onclick="showPage('home',this)">Home</button>
+        <button onclick="showPage('community',this)">Community</button>
+        <button onclick="showPage('about',this)">About</button>
+        <button onclick="showPage('discover',this)">Discover</button>
+    </nav>
 </header>
 
-<div class="hero" id="home">
-  <h1>BOG</h1>
-  <p>
-    For BOG lovers who love to roll in the dirt
-    and play with BOG. Welcome home.
-  </p>
-  <a href="#about" class="button">Discover BOG</a>
-</div>
+<main>
+    <section id="home" class="active">
+        <div class="hero">
+            <h1>WELCOME TO BOG.</h1>
+            <p>For BOG lovers who love to roll in the dirt and play with BOG. Welcome home.</p>
+            <div class="grid">
+                <div class="card"><h3>BOG Lovers</h3><p>A place for true BOG enthusiasts.</p></div>
+                <div class="card"><h3>Dirt Rolling</h3><p>Embrace the dirt. Celebrate the BOG.</p></div>
+                <div class="card"><h3>BOG Community</h3><p>Find your people.</p></div>
+            </div>
+        </div>
+    </section>
 
-<section id="about">
-  <h2>About BOG</h2>
-  <p class="about">
-    BOG is a community for true BOG enthusiasts.
-    Whether you love rolling in the dirt, playing
-    with BOG, or simply appreciating everything
-    BOG has to offer, you've found your people.
-    BOG is more than a hobby. It's a lifestyle.
-  </p>
-</section>
+    <section id="community">
+        <h1>Community</h1>
+        <p>Welcome to the BOG community. See what's happening.</p>
+        <div class="card">
+            <h3>Community Notice</h3>
+            <p>Welcome, fellow BOG enthusiasts. This is where our community begins.</p>
+        </div>
+        <div class="card">
+            <h3>Discussion Board</h3>
+            <p>Community discussions and posts are coming soon!</p>
+        </div>
+    </section>
 
-<section id="community">
-  <h2>Explore BOG</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>BOG Lovers</h3>
-      <p>A gathering place for people who appreciate BOG.</p>
-    </div>
+    <section id="about">
+        <h1>About BOG</h1>
+        <div class="card">
+            <h2>What is BOG?</h2>
+            <p>BOG is a community for true BOG enthusiasts. Whether you love rolling in the dirt, playing with BOG, or simply appreciating everything BOG has to offer, you've found your people.</p>
+            <p>BOG is more than a hobby. It's a lifestyle.</p>
+        </div>
+    </section>
 
-    <div class="card">
-      <h3>Dirt Rolling</h3>
-      <p>Get outside, embrace the dirt, and enjoy the BOG lifestyle.</p>
-    </div>
+    <section id="discover">
+        <h1>Discover</h1>
+        <p>Explore everything BOG has to offer.</p>
+        <div class="grid">
+            <div class="card"><h3>Featured</h3><p>Discover featured BOG content.</p></div>
+            <div class="card"><h3>Community Picks</h3><p>See what the community enjoys.</p></div>
+            <div class="card"><h3>Explore BOG</h3><p>There's always more BOG to discover.</p></div>
+        </div>
+    </section>
+</main>
 
-    <div class="card">
-      <h3>BOG Community</h3>
-      <p>Share your love for BOG with fellow BOG enthusiasts.</p>
-    </div>
-  </div>
-</section>
+<footer>© 2026 BOG. All rights reserved.</footer>
 
-<footer>
-  © 2026 BOG. All rights reserved.
-  <p>For BOG lovers, by BOG lovers.</p>
-</footer>
+<script>
+function showPage(page, button) {
+    document.querySelectorAll('main section').forEach(section => {
+        section.classList.remove('active');
+    });
+    document.getElementById(page).classList.add('active');
+
+    document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    button.classList.add('active');
+}
+</script>
 
 </body>
 </html>
-
+```
