@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BOG — Welcome Home</title>
 
-<!-- Supabase library -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -121,7 +121,7 @@ footer {
     border-top: 1px solid #263957;
 }
 
-/* BOG member login */
+/* Login */
 .bog-auth {
     max-width: 420px;
     margin: 40px auto;
@@ -147,7 +147,7 @@ footer {
     color: white;
 }
 
-.bog-auth button {
+.bog-auth button, .gallery-button {
     width: 100%;
     padding: 12px;
     margin-top: 10px;
@@ -159,8 +159,58 @@ footer {
     font-weight: bold;
 }
 
-#bog-message {
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#bog-message, #bog-gallery-message {
     text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Gallery */
+#bog-gallery {
+    margin-top: 40px;
+    padding: 25px;
+    background: #101d32;
+    border: 1px solid #29476b;
+    border-radius: 14px;
+}
+
+#bog-gallery input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #091426;
+    color: white;
+    border: 1px solid #456080;
+    border-radius: 7px;
+}
+
+#bog-gallery-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.gallery-card {
+    background: #111d33;
+    border: 1px solid #29476b;
+    border-radius: 12px;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.gallery-card img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.gallery-card p {
     overflow-wrap: anywhere;
 }
 </style>
@@ -216,7 +266,7 @@ footer {
             <p>Community discussions and posts are coming soon!</p>
         </div>
 
-        <!-- BOG Member Login -->
+        <!-- LOGIN -->
         <div class="bog-auth">
             <h2>BOG Members</h2>
 
@@ -238,6 +288,28 @@ footer {
             </div>
 
             <p id="bog-message">Welcome to the community.</p>
+        </div>
+
+        <!-- MEMBER GALLERY -->
+        <div id="bog-gallery" hidden>
+            <h2>BOG Member Gallery</h2>
+            <p>Share your BOG pictures with the community.</p>
+
+            <label for="bog-image">Choose an image:</label>
+            <input type="file" id="bog-image"
+                accept="image/jpeg,image/png,image/webp,image/gif">
+
+            <label for="bog-caption">Image caption:</label>
+            <input type="text" id="bog-caption"
+                maxlength="200" placeholder="Write a caption...">
+
+            <button class="gallery-button" id="bog-upload-button">
+                Upload Image
+            </button>
+
+            <p id="bog-gallery-message"></p>
+
+            <div id="bog-gallery-images"></div>
         </div>
     </section>
 
@@ -275,7 +347,7 @@ footer {
 <footer>© 2026 BOG. All rights reserved.</footer>
 
 <script>
-// Website navigation
+// Navigation
 function showPage(page, button) {
     document.querySelectorAll('main section').forEach(section => {
         section.classList.remove('active');
@@ -292,7 +364,9 @@ function showPage(page, button) {
 
 // Supabase connection
 const SUPABASE_URL = "https://cekfmhhbltaogvagleut.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xX2P-JgupovVR0GuHn6H5A_dTOjlEfX";
+
+// Replace this placeholder with your existing publishable key.
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -300,8 +374,12 @@ const supabaseClient = window.supabase.createClient(
 );
 
 const message = document.getElementById("bog-message");
+const gallery = document.getElementById("bog-gallery");
+const galleryMessage = document.getElementById("bog-gallery-message");
+const galleryImages = document.getElementById("bog-gallery-images");
+const uploadButton = document.getElementById("bog-upload-button");
 
-// Update the visible login state
+// Update login display
 function bogUpdateUI(session) {
     const user = session?.user;
 
@@ -310,6 +388,12 @@ function bogUpdateUI(session) {
 
     document.getElementById("bog-user").textContent =
         user ? "Signed in as " + user.email : "";
+
+    gallery.hidden = !user;
+
+    if (!user) {
+        galleryImages.replaceChildren();
+    }
 }
 
 // Create account
@@ -370,18 +454,171 @@ async function bogLogout() {
     }
 }
 
-// Listen for login and logout events
+// Load gallery
+async function loadBogGallery() {
+    const { data: { session }, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+    if (sessionError || !session) {
+        gallery.hidden = true;
+        galleryImages.replaceChildren();
+        return;
+    }
+
+    gallery.hidden = false;
+    galleryImages.replaceChildren();
+    galleryMessage.textContent = "Loading gallery...";
+
+    const { data, error } = await supabaseClient
+        .from("gallery_images")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        galleryMessage.textContent =
+            "Couldn't load gallery: " + error.message;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        galleryMessage.textContent =
+            "No images yet. Be the first to upload!";
+        return;
+    }
+
+    galleryMessage.textContent = "";
+
+    for (const item of data) {
+        const { data: imageData, error: imageError } =
+            await supabaseClient.storage
+                .from("bog-images")
+                .createSignedUrl(item.storage_path, 3600);
+
+        if (imageError) {
+            continue;
+        }
+
+        const card = document.createElement("div");
+        card.className = "gallery-card";
+
+        const image = document.createElement("img");
+        image.src = imageData.signedUrl;
+        image.alt = item.caption;
+
+        const caption = document.createElement("p");
+        caption.textContent = item.caption;
+
+        card.append(image, caption);
+        galleryImages.appendChild(card);
+    }
+}
+
+// Upload image
+uploadButton.addEventListener("click", async () => {
+    const { data: { session } } =
+        await supabaseClient.auth.getSession();
+
+    if (!session) {
+        galleryMessage.textContent = "Please log in first.";
+        return;
+    }
+
+    const fileInput = document.getElementById("bog-image");
+    const captionInput = document.getElementById("bog-caption");
+
+    const file = fileInput.files[0];
+    const caption = captionInput.value.trim();
+
+    if (!file) {
+        galleryMessage.textContent = "Choose an image first.";
+        return;
+    }
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        galleryMessage.textContent =
+            "Choose a JPG, PNG, WEBP, or GIF image.";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        galleryMessage.textContent =
+            "Images must be 5 MB or smaller.";
+        return;
+    }
+
+    if (!caption) {
+        galleryMessage.textContent = "Please enter a caption.";
+        return;
+    }
+
+    uploadButton.disabled = true;
+    galleryMessage.textContent = "Uploading image...";
+
+    try {
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const storagePath =
+            `${session.user.id}/${crypto.randomUUID()}-${safeName}`;
+
+        const { error: uploadError } = await supabaseClient.storage
+            .from("bog-images")
+            .upload(storagePath, file, {
+                contentType: file.type,
+                upsert: false
+            });
+
+        if (uploadError) {
+            throw uploadError;
+        }
+
+        const { error: databaseError } = await supabaseClient
+            .from("gallery_images")
+            .insert({
+                user_id: session.user.id,
+                caption: caption,
+                storage_path: storagePath
+            });
+
+        if (databaseError) {
+            await supabaseClient.storage
+                .from("bog-images")
+                .remove([storagePath]);
+
+            throw databaseError;
+        }
+
+        galleryMessage.textContent = "Image uploaded successfully!";
+        fileInput.value = "";
+        captionInput.value = "";
+
+        await loadBogGallery();
+
+    } catch (error) {
+        galleryMessage.textContent = "Upload failed: " + error.message;
+    } finally {
+        uploadButton.disabled = false;
+    }
+});
+
+// Listen for login/logout
 supabaseClient.auth.onAuthStateChange((event, session) => {
     bogUpdateUI(session);
 
     if (event === "SIGNED_IN") {
         message.textContent = "You're logged in!";
+        setTimeout(loadBogGallery, 0);
     } else if (event === "SIGNED_OUT") {
         message.textContent = "You've logged out.";
     }
 });
 
-// Check for an existing login
+// Check existing login
 supabaseClient.auth.getSession().then(({ data, error }) => {
     if (error) {
         message.textContent = error.message;
@@ -389,10 +626,13 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
     }
 
     bogUpdateUI(data.session);
+
+    if (data.session) {
+        loadBogGallery();
+    }
 });
 </script>
 
 </body>
 </html>
 
-```
